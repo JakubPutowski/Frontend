@@ -18,6 +18,20 @@ export default function AppReducer(state, action) {
         person.id === action.id ? { ...person, check: action.checked } : person
       );
 
+    case "add":
+      const newId =
+        state.length > 0
+          ? Math.max(...state.map((p) => Number(p.id) || 0)) + 1
+          : 1;
+      return [...state, { ...action.payload, id: action.payload.id || newId }];
+
+    case "edit":
+      return state.map((person) =>
+        String(person.id) === String(action.payload.id)
+          ? { ...person, ...action.payload }
+          : person
+      );
+
     default:
       return state;
   }

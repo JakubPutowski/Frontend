@@ -1,8 +1,8 @@
-import { useReducer } from "react";
-import AppReducer from "../data/AppReducer";
+import { useContext } from "react";
+import AppContext from "../data/AppContext";
 
-function ProfileGridLab03({ element: Element, data, columns }) {
-  const [state, dispatch] = useReducer(AppReducer, data);
+function ProfileGridLab03({ element: Element, columns }) {
+  const { items } = useContext(AppContext);
 
   const gridStyle = {
     display: "grid",
@@ -12,8 +12,8 @@ function ProfileGridLab03({ element: Element, data, columns }) {
 
   return (
     <div style={gridStyle}>
-      {state.map((person) => (
-        <Element key={person.id} {...person} dispatch={dispatch} />
+      {items.map((person) => (
+        <Element key={person.id} {...person} />
       ))}
     </div>
   );

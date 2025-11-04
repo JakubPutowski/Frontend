@@ -1,6 +1,6 @@
 import NavBarMenuApp from "../components/NavBarMenuApp";
 import FooterApp from "../components/FooterApp";
-import { Outlet } from "react-router-dom"; // dodaj ten import
+import { Outlet } from "react-router-dom"; 
 
 function RootLayout() {
   return (

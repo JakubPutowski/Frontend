@@ -1,20 +1,17 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import ProfileParagraph from "./ProfileParagraph";
 import RatingBar from "./RatingBar";
+import AppContext from "../data/AppContext";
 
-function PersonProfile({
-  id,
-  name,
-  email,
-  phone,
-  birthDate,
-  rating,
-  dispatch,
-}) {
+function PersonProfile({ id, name, email, phone, birthDate, rating }) {
   const [checked, setChecked] = useState(false);
 
+  const { dispatch } = useContext(AppContext);
+  const navigate = useNavigate();
+
   const handleEdit = () => {
-    alert("Przejście do edycji!");
+    navigate(`/lab4/edit/${id}`);
   };
 
   const handleCheck = () => {
@@ -41,9 +38,7 @@ function PersonProfile({
         <ProfileParagraph label="Email" title={email} />
         <ProfileParagraph label="Telefon" title={phone} />
         <ProfileParagraph label="Data urodzin" title={birthDate} />
-
         <RatingBar rate={rating} />
-
         <div className="d-flex flex-column gap-2 mt-3">
           <button className="btn btn-outline-secondary" onClick={handleEdit}>
             Edit

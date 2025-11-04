@@ -19,6 +19,12 @@ function NavBarMenuApp() {
           <Nav.Link as={NavLink} to="/lab3">
             Laboratorium 3
           </Nav.Link>
+          <Nav.Link as={NavLink} to="/lab4">
+            Laboratorium 4
+          </Nav.Link>
+          <Nav.Link as={NavLink} to="/lab4/add">
+            Dodaj osobę
+          </Nav.Link>
         </Nav>
       </Navbar.Collapse>
     </Navbar>

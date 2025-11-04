@@ -1,13 +1,12 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProfileParagraph from "./ProfileParagraph";
 import RatingBar from "./RatingBar";
-import AppContext from "../data/AppContext";
+import useDispatch from "../hooks/useDispatch";
 
 function PersonProfile({ id, name, email, phone, birthDate, rating }) {
   const [checked, setChecked] = useState(false);
-
-  const { dispatch } = useContext(AppContext);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleEdit = () => {

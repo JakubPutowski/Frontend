@@ -1,8 +1,7 @@
-import { useContext } from "react";
-import AppContext from "../data/AppContext";
+import useData from "../hooks/useData";
 
 function ProfileGridLab03({ element: Element, columns }) {
-  const { items } = useContext(AppContext);
+  const items = useData();
 
   const gridStyle = {
     display: "grid",
